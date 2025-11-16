@@ -1,0 +1,40 @@
+fastapi
+uvicorn
+mysql-connector-python
+pydantic
+passlib[bcrypt]
+
+
+ListTile(
+  leading: const Icon(Icons.logout),
+  title: const Text('Déconnexion'),
+  onTap: () {
+    // Ici tu peux ajouter la logique pour effacer un token, session, etc.
+    Navigator.pushReplacementNamed(context, '/login');
+  },
+),
+
+
+onTap: () async {
+  final shouldLogout = await showDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Confirmer la déconnexion'),
+      content: const Text('Voulez-vous vraiment vous déconnecter ?'),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context, false),
+          child: const Text('Annuler'),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(context, true),
+          child: const Text('Oui'),
+        ),
+      ],
+    ),
+  );
+
+  if (shouldLogout ?? false) {
+    Navigator.pushReplacementNamed(context, '/login');
+  }
+},
